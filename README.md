@@ -1,7 +1,7 @@
 # CCSPerfFix
 
 [![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-More%20Currencies%20and%20Performance-d98f40?logo=nexusmods&logoColor=white)](https://www.nexusmods.com/cashcleanersimulator/mods/201)
-[![Version](https://img.shields.io/badge/version-1.3.5-2f80ed)](https://www.nexusmods.com/cashcleanersimulator/mods/201?tab=files)
+[![Version](https://img.shields.io/badge/version-1.3.6-2f80ed)](https://www.nexusmods.com/cashcleanersimulator/mods/201?tab=files)
 [![Game](https://img.shields.io/badge/game-Cash%20Cleaner%20Simulator-1b2838?logo=steam&logoColor=white)](https://store.steampowered.com/app/2488370/)
 [![UE4SS](https://img.shields.io/badge/requires-UE4SS-555555)](https://www.nexusmods.com/cashcleanersimulator/mods/25)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639)](LICENSE)

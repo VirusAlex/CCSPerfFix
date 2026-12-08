@@ -34,7 +34,7 @@
 
 #define EXPORT __declspec(dllexport)
 #define GAME_EXE L"CashCleanerSim-Win64-Shipping.exe"
-#define VERSION "1.9"
+#define VERSION "1.10"
 
 static HMODULE g_self;
 static wchar_t g_dir[MAX_PATH];
@@ -609,12 +609,19 @@ static void find_visual(void)
         note("visual_stack: the hopper stack class is not in the ini, left alone");
         return;
     }
-    /* the class and the name of a UObject where visual_hopper reads them: checked on a known object */
+    /* the class and the name of a UObject where visual_hopper reads them: checked on a known object. The address
+       comes from the ini Scripts/main.lua writes just before ccs_perf_apply; a stale ini (another tool calling the
+       export, a session ago) must not be read blindly */
     {
         const BYTE *known = (const BYTE *)(ULONG_PTR)ini_u64(L"layoutObject");
         ULONG_PTR known_class = (ULONG_PTR)ini_u64(L"layoutClass");
         DWORD known_name = (DWORD)ini_u64(L"layoutName");
-        if (!known || !known_class || !known_name || *(const ULONG_PTR *)(known + UOBJ_CLASS) != known_class ||
+        MEMORY_BASIC_INFORMATION mbi;
+        if (!known || !known_class || !known_name ||
+            !VirtualQuery(known, &mbi, sizeof(mbi)) || mbi.State != MEM_COMMIT ||
+            (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD)) ||
+            (SIZE_T)(known - (const BYTE *)mbi.BaseAddress) + UOBJ_NAME + 4 > mbi.RegionSize ||
+            *(const ULONG_PTR *)(known + UOBJ_CLASS) != known_class ||
             *(const DWORD *)(known + UOBJ_NAME) != known_name) {
             note("visual_stack: the class and name of an object are not where expected, left alone");
             return;
