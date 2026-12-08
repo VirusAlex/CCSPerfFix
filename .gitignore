@@ -1,0 +1,8 @@
+# build output (build.cmd) and player packages (package.py)
+build/
+dist/
+.exe/
+*.dll
+# written by the mod at run time
+mod/CCSPerfFix/ccs_perf.ini
+mod/CCSPerfFix/ccs_perf.log
